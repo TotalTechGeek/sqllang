@@ -5,7 +5,7 @@
     "": {
       "name": "sqllang",
       "dependencies": {
-        "json-logic-engine": "^5.0.7",
+        "json-logic-engine": "^5.0.11",
       },
       "devDependencies": {
         "esbuild": "^0.28.2",
@@ -71,7 +71,7 @@
 
     "grammatik": ["grammatik@0.1.4", "", { "dependencies": { "json-logic-engine": "^5.0.7" }, "bin": { "grammatik": "bin/grammatik.js" } }, "sha512-vIlCi30A84vNw0T5OGH/XCEDfof65MwuUvZe34BK+grVBOn8bJK6EzvcGlqlLNz2j3mqyeXzq1r5HMs8weVdQg=="],
 
-    "json-logic-engine": ["json-logic-engine@5.0.7", "", {}, "sha512-Q7L18Ds60urcXPfw2yNJgE21zJOqvoBvVLLHnvzH3NR1GfFeoDu+YxCdLsHBNYiWzO5UAsv3T77VaUVeslmbrA=="],
+    "json-logic-engine": ["json-logic-engine@5.0.11", "", {}, "sha512-hX+W32Ze70ZkfDIONaTxHioVgkeMWBFa8/yun99YBgL+cDxmE/611t6FCkLjviFlczEfc0QPE+utBu7u241uNA=="],
 
     "typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
   }

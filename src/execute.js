@@ -185,7 +185,9 @@ const internal = {
  */
 export function createEngine (options = {}) {
   const { functions: extra = {}, ...engineOptions } = options
-  const engine = new LogicEngine(undefined, engineOptions)
+  // A long `WHERE a OR b OR ...` nests one level per term, so the engine's limit on nesting is off unless the caller
+  // sets one.
+  const engine = new LogicEngine(undefined, { maxRuleDepth: Infinity, ...engineOptions })
   for (const [name, method] of Object.entries({ ...operators, ...functions, ...internal })) engine.addMethod(name, method)
   const names = new Set()
   for (const [name, method] of Object.entries(extra)) {
