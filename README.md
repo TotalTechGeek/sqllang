@@ -196,6 +196,17 @@ What the limits don't cover: memory is bounded only indirectly (by `maxRows` and
 timeout is cooperative, checked every 1024 units of work. For hard isolation of hostile
 input, also run the query in a worker you can terminate.
 
+To cap how deeply a query's expressions can nest, such as a very long chain of `OR`s, give the query an engine with a
+`maxRuleDepth`:
+
+```js
+import { createEngine, query, SAFE_LIMITS } from 'sqllang'
+
+const engine = createEngine({ maxRuleDepth: 500 })
+
+query(userSql, data, { engine, limits: SAFE_LIMITS })
+```
+
 ## API
 
 | | |
