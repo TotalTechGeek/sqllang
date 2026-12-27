@@ -185,7 +185,9 @@ const internal = {
  */
 export function createEngine (options = {}) {
   const { functions: extra = {}, ...engineOptions } = options
-  const engine = new LogicEngine(undefined, engineOptions)
+  // Two of the engine's limits are off unless the caller sets them. A long `WHERE a OR b OR ...` nests one level per
+  // term. And `maxIterations` counts within one rule, while a query runs many, mostly once per row.
+  const engine = new LogicEngine(undefined, { maxRuleDepth: Infinity, maxIterations: Infinity, ...engineOptions })
   for (const [name, method] of Object.entries({ ...operators, ...functions, ...internal })) engine.addMethod(name, method)
   const names = new Set()
   for (const [name, method] of Object.entries(extra)) {
